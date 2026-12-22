@@ -70,7 +70,7 @@
     const bar = ['critical', 'high', 'medium', 'low'].map(s => n(s) ? `<i style="width:${n(s) / list.length * 100}%;background:${COL[s]}"></i>` : '').join('');
     return `<article class="wk reveal">
       <div class="wk-h"><h2>${fmt(start)} – ${fmt(end)} ${end.getUTCFullYear()}</h2>
-        <div class="wk-stats"><span><b>${list.length}</b>incidents</span><span class="c"><b>${n('critical')}</b>critical</span><span><b>${n('high')}</b>high</span></div></div>
+        <div class="wk-stats"><span><b>${list.length}</b>${list.length === 1 ? "incident" : "incidents"}</span><span class="c"><b>${n('critical')}</b>critical</span><span><b>${n('high')}</b>high</span></div></div>
       <div class="bar" aria-hidden="true">${bar}</div>
       <ol>${list.slice(0, 5).map(i => `<li><span class="sev ${esc(i.severity)}">${esc(i.severity.toUpperCase())}</span><b>${esc(i.title)}</b><br>${esc(i.take)} <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.source)} ↗</a></li>`).join('')}</ol>
       ${list.length > 5 ? `<p class="mono" style="color:var(--muted);font-size:13px;margin:6px 0 0">+${list.length - 5} more this week in <a href="news.html" style="color:var(--cyan)">news</a></p>` : ''}
