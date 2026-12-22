@@ -125,7 +125,7 @@
   const NAV = [
     { k: 'news', label: 'NEWS', lat: 52, lon: -30, href: 'news.html', desc: 'Live feed of AI hacks, leaks and patches, rated and sourced.' },
     { k: 'map', label: '3D MAP', lat: 8, lon: 20, href: 'threatmap.html', desc: 'Every tracked incident, orbiting its attack class in 3D.' },
-    { k: 'playbook', label: 'PLAYBOOK', lat: 40, lon: 95, href: 'playbook.html', desc: '9 attacks on AI: how they work, detection, defense.' },
+    { k: 'playbook', label: 'PLAYBOOK', lat: 40, lon: 95, href: 'playbook.html', desc: '11 attacks on AI: how they work, detection, defense.' },
     { k: 'checklist', label: 'CHECKLIST', lat: -22, lon: 135, href: 'checklist.html', desc: 'Score your AI agent security in 3 minutes. 24 checks.' },
     { k: 'scanner', label: 'SCANNER', lat: -12, lon: -60, href: 'tools.html', desc: 'Paste any page or email, find hidden prompt injection.' },
     { k: 'github', label: 'GITHUB', lat: 45, lon: -105, href: 'https://github.com/Nexqor', desc: 'mcp-audit, rag-canary, Sigma rules and more. Open source.' }

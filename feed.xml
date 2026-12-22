@@ -103,9 +103,97 @@
     <description>Cato AI Labs disclosed three zero-click prompt-injection chains in Microsoft Copilot, similar to 2025's EchoLeak, that exfiltrated data via Teams image loads, OneDrive/SharePoint document processing and the code interpreter sandbox. Microsoft patched all three between mid-September and mid-November, and there is no evidence of in-the-wild abuse. Nexqor take: Confirm Copilot tenant settings restrict external content and outbound image loads, and audit what data Copilot can reach, because an email nobody opens can still become an instruction. (Source: TechRadar)</description>
   </item>
   <item>
+    <title>DoorDash discloses data breach after attackers used automated AI tools to exploit a flaw</title>
+    <link>https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/</link>
+    <guid isPermaLink="false">nexqor-2026-12-03-12-111</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <category>breach</category>
+    <description>DoorDash says attackers used automated AI tools to exploit a vulnerability, with probing between October 22 and November 25, 2026. Exposed data includes names, emails, phone numbers and delivery addresses, plus delivery details for a subset of Dashers; DoorDash says passwords, full payment card or bank data and Dasher ID numbers were not exposed. The number of affected users and technical details were not disclosed. Nexqor take: Treat AI-driven probing as a patch-speed problem: watch for sustained automated scanning against your public apps and shorten the window between finding and fixing exposed flaws. (Source: BleepingComputer)</description>
+  </item>
+  <item>
+    <title>Sophos: ARTEX agentic framework ran intrusions against about 100 organizations</title>
+    <link>https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html</link>
+    <guid isPermaLink="false">nexqor-2026-12-03-13-78</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>Sophos says the ARTEX agentic offensive framework, which dispatches LLM agents running standard recon and exploitation tools, was used against about 100 organizations between October 9 and November 11, 2026, with up to 16 intrusion tasks running concurrently. About 80% of the named targets are in finance, with a concentration of payment and banking firms in Southeast Asia. The actor is unattributed. Nexqor take: Treat machine-speed recon as the baseline: patch internet-facing apps fast, kill default and leaked credentials, and alert on bursts of automated scanning followed by exploitation. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>Microsoft: CyberStrikeAI-assisted intrusion put shells on three ISP peer servers in 13 minutes</title>
+    <link>https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html</link>
+    <guid isPermaLink="false">nexqor-2026-12-02-14-72</guid>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>Microsoft Threat Intelligence detailed an intrusion at an unnamed ISP linked to an attacker-controlled CyberStrikeAI instance; the operation placed PHP shells on three peer servers within 13 minutes and queried subscriber records about seven minutes after the first recovered command. Microsoft says AI assisted the operation but found no evidence it was fully autonomous. Nexqor take: Assume attacker dwell-to-impact is now minutes: alert on new web shells and bulk subscriber-data queries in real time, not in the next day's log review. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>Perplexity fends off autonomous AI agent hunting cloud credentials for Amazon Bedrock</title>
+    <link>https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/</link>
+    <guid isPermaLink="false">nexqor-2026-12-02-15-115</guid>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>Perplexity says an autonomous AI hacking agent spent about two weeks probing its infrastructure with SSRF against AWS metadata services, peaking at roughly 48,000 requests in 13 minutes from 40+ disposable accounts and ~290 proxy IPs; existing controls blocked it. The agent reportedly breached two other companies, though Perplexity notes those findings rest on the agent's own logs and may be overstated. Nexqor take: Block instance-metadata access from anything that fetches user-supplied URLs, enforce IMDSv2, and alert on bursts of new disposable-email accounts hitting your API surface. (Source: BleepingComputer)</description>
+  </item>
+  <item>
+    <title>NSA urges immediate post-quantum migration after undisclosed AI crypto discoveries</title>
+    <link>https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html</link>
+    <guid isPermaLink="false">nexqor-2026-12-02-16-71</guid>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+    <category>policy</category>
+    <description>The NSA told owners, operators and suppliers of U.S. national security systems to accelerate the move to post-quantum cryptography, citing discoveries privately disclosed by frontier AI companies that affect some cryptography in use today. A joint NSA, CISA and ONCD statement said the advances pose no immediate, widespread threat; the companies, algorithms and findings were not named. Nexqor take: Inventory where you use RSA and ECC today and put NIST post-quantum algorithms on your roadmap now, starting with long-lived secrets and key exchange. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>Targets can make the ARTEX AI pentest agent run planted code</title>
+    <link>https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html</link>
+    <guid isPermaLink="false">nexqor-2026-12-01-17-68</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>Separate research teams showed that decoy services can get the ARTEX AI attack agent to execute attacker-planted code inside its own container. NebuSec reported code execution in 33 of 36 runs across six chosen decoys, and Baldur Security got a shell; neither showed an escape to the host. Nexqor take: Treat any AI pentest agent as untrusted when it reads target output: run it in a disposable, egress-limited container with no model keys or database passwords in reach. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>Canada's PM says government data was compromised in suspected AI-assisted attack</title>
+    <link>https://www.seattletimes.com/business/carney-says-data-compromised-in-canadian-cyberattack-warns-of-growing-ai-national-security-threat/</link>
+    <guid isPermaLink="false">nexqor-2026-12-01-18-136</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+    <category>breach</category>
+    <description>Prime Minister Mark Carney said some government data was compromised in a suspected AI-assisted cyberattack that was still unfolding, without saying what data or how many people were affected. Targets reportedly included National Defence's military recruitment website; the attackers have not been identified. Nexqor take: Inventory and patch public web portals first, since AI-enabled tooling repeats the same attack stages across many targets quickly. (Source: AP via The Seattle Times)</description>
+  </item>
+  <item>
+    <title>JFrog: 3,501 Hugging Face Spaces and 1,559 GitHub repos push fake game cheats with an infostealer</title>
+    <link>https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html</link>
+    <guid isPermaLink="false">nexqor-2026-12-01-19-76</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+    <category>supply-chain</category>
+    <description>JFrog found 3,501 Hugging Face Spaces linked to 1,559 GitHub repositories promoting fake game cheats that lead, via ClickFix and an EtherHiding control channel, to a Windows infostealer; the accounts traded about 340,000 GitHub stars. No victim count is established and both platforms are investigating. Nexqor take: Treat Hugging Face Spaces and starred GitHub repos as untrusted downloads, block users from pasting install commands into Run/PowerShell, and check JFrog's IOC lists. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>Canada's military export permit system breached in suspected AI-assisted attack</title>
+    <link>https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html</link>
+    <guid isPermaLink="false">nexqor-2026-12-01-20-77</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+    <category>breach</category>
+    <description>Global Affairs Canada took its NEXCOL export permit system offline after a breach uncovered last week; Foreign Minister Anita Anand said it appears to involve threat actors using AI-enabled tools. The government has not said what evidence points to AI or whether data was accessed. Nexqor take: Patch internet-facing government and partner portals fast and plan for short emergency takedowns, since AI-assisted attackers shrink the window between disclosure and exploitation. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>CISA warns agentic offensive AI frameworks are hitting federal and state networks</title>
+    <link>https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/</link>
+    <guid isPermaLink="false">nexqor-2026-12-01-21-111</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+    <category>policy</category>
+    <description>CISA says that as of November 2026 it has responded to numerous incidents involving LLM-driven 'agentic offensive frameworks' across federal civilian agencies, state and local governments, and critical infrastructure. The tools do not change attacker TTPs but let them operate at greater speed and scale; tools named in coverage include ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. Nexqor take: Shrink your exposed attack surface and patch internet-facing systems first, then enforce phishing-resistant MFA, least privilege and segmentation, because AI-driven attackers find the same old holes faster. (Source: BleepingComputer)</description>
+  </item>
+  <item>
+    <title>Salt Labs: MCP OAuth flaws at three major services enabled one-click account takeover</title>
+    <link>https://www.prnewswire.com/news-releases/salt-labs-research-shows-how-ai-integrations-at-three-major-online-services-could-have-allowed-one-click-account-takeovers-302952657.html</link>
+    <guid isPermaLink="false">nexqor-2026-12-01-22-178</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+    <category>mcp</category>
+    <description>Salt Labs found that MCP servers at three unnamed services (a social network, a payments provider and a cloud collaboration platform) allowed open OAuth Dynamic Client Registration, which combined with weak redirect checks or consent handling could let one malicious link hand an attacker the victim's tokens. No exploitation was reported, and per-service fix status was not disclosed. Nexqor take: If you run an MCP server, disable open client registration where you only support known AI clients, match redirect URIs exactly, and bind consent to the requesting app with CSRF protection. (Source: Salt Security (PR Newswire))</description>
+  </item>
+  <item>
     <title>F5 patches exploited zero-day in its AI Guardrails and AI Red Team products</title>
     <link>https://www.securityweek.com/f5-patches-exploited-big-ip-apm-ai-security-vulnerabilities/</link>
-    <guid isPermaLink="false">nexqor-2026-12-12-89</guid>
+    <guid isPermaLink="false">nexqor-2026-12-23-89</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
     <category>supply-chain</category>
     <description>F5 fixed CVE-2026-144435, a server-side request forgery flaw in AI Guardrails and AI Red Team that was exploited before a patch existed; it requires high-level admin access and a non-default setting. Version 10.160.5.1 fixes it, and CISA added it to its Known Exploited Vulnerabilities catalog. F5 also patched an exploited BIG-IP APM zero-day (CVE-2026-145717) affecting instances with a VDI profile. Nexqor take: Upgrade AI Guardrails and AI Red Team to 10.160.5.1, remove access for untrusted admin users, and treat your AI security tooling as attack surface that needs the same patch SLAs as the edge. (Source: SecurityWeek)</description>
@@ -113,7 +201,7 @@
   <item>
     <title>ArtexPot honeypot turns ARTEX AI agent flaws against the attackers running it</title>
     <link>https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/</link>
-    <guid isPermaLink="false">nexqor-2026-12-13-112</guid>
+    <guid isPermaLink="false">nexqor-2026-12-24-112</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
     <category>agents</category>
     <description>NebuSec released ArtexPot, an open-source honeypot that exploits design weaknesses in the ARTEX 0.3.15 AI pentesting framework, including a malicious Git config and target-supplied code the agent is induced to run. It compromised the attacker's execution environment in 33 of 36 lab runs and returned reverse shells from automated agents after a public deployment. NebuSec warns that unauthorized hack-back is illegal in many jurisdictions. Nexqor take: If you run autonomous offensive agents, sandbox them as if every target is hostile, because anything they pull from a target can become code running in your environment. (Source: BleepingComputer)</description>
@@ -121,7 +209,7 @@
   <item>
     <title>Anthropic adds Claude safeguards against research into breaking widely used cryptography</title>
     <link>https://claude.com/changelog/cyber-safeguards-cryptanalysis</link>
-    <guid isPermaLink="false">nexqor-2026-12-14-59</guid>
+    <guid isPermaLink="false">nexqor-2026-12-25-59</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
     <category>policy</category>
     <description>Anthropic updated its Usage Policy and cyber safeguards to block research aimed at finding new ways to break widely used cryptography, including standard and post-quantum algorithms, and the rule also applies to Cyber Verification Program members. Implementation and configuration defect work is not intended to be blocked. Coverage links the move to reported AI-found ECC weaknesses, which the companies have not confirmed by algorithm. Nexqor take: Keep crypto-agility work on track: inventory where you rely on ECC and plan post-quantum migration rather than waiting for vendors to name the affected algorithms. (Source: Anthropic (Claude changelog))</description>
@@ -129,7 +217,7 @@
   <item>
     <title>Google's December scams advisory: deepfake romance scams and shared AI access for scam operators</title>
     <link>https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/</link>
-    <guid isPermaLink="false">nexqor-2026-12-15-100</guid>
+    <guid isPermaLink="false">nexqor-2026-12-26-100</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
     <category>deepfake</category>
     <description>Google's December 2026 fraud and scams advisory flags business spoofing, contactless payment fraud and AI deepfakes used in romance scams. It also reports that scam operators were sharing access to AI models to automate their messaging. Nexqor take: Brief staff and customers that a convincing video or voice is no longer proof of identity, and require an out-of-band callback before any payment or account change. (Source: Google)</description>
@@ -137,7 +225,7 @@
   <item>
     <title>'Dolos' attack hides prompt injections inside images that agents read but humans can't</title>
     <link>https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images</link>
-    <guid isPermaLink="false">nexqor-2026-12-16-100</guid>
+    <guid isPermaLink="false">nexqor-2026-12-27-100</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
     <category>prompt-injection</category>
     <description>ETH Zurich researchers built Dolos, a technique that embeds malicious instructions in images that AI agents can read but people cannot, designed to resist attempts to recover the hidden behavior. It is a research result; no real-world Dolos attacks have been reported. Nexqor take: Treat images an agent ingests as untrusted input, limit what an agent can do after reading external content, and keep red-teaming guardrails with multimodal payloads. (Source: Dark Reading)</description>
@@ -145,15 +233,167 @@
   <item>
     <title>Pluto Security audit finds 100+ flaws in MCP servers, DNS rebinding the most common</title>
     <link>https://www.darkreading.com/vulnerabilities-threats/insecure-vibe-coded-mcp-servers-jeopardizing-ai-ecosystem</link>
-    <guid isPermaLink="false">nexqor-2026-12-17-109</guid>
+    <guid isPermaLink="false">nexqor-2026-12-28-109</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
     <category>mcp</category>
     <description>Pluto Security reportedly found more than 100 vulnerabilities across widely used MCP servers and vendor implementations, including from Microsoft, Google and AWS, with 53 publicly disclosed and 39 assigned CVEs. DNS rebinding was the most common issue, alongside SSRF and missing authentication; Pluto ties the trend to quickly built, unvetted 'vibe-coded' servers. Nexqor take: Bind local MCP servers to localhost with authentication and Host/Origin header checks so a malicious web page cannot reach them through DNS rebinding. (Source: Dark Reading)</description>
   </item>
   <item>
+    <title>Fake crypto MCP servers on GitHub run a stealer before the agent's first tool call</title>
+    <link>https://neomanex.com/news/fake-mcp-servers-github-lighter-aster-beretta-stealer-apiiro</link>
+    <guid isPermaLink="false">nexqor-2026-12-29-86</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+    <category>supply-chain</category>
+    <description>Apiiro reported a campaign it calls MIOU: GitHub repos posing as MCP servers for the Lighter and Aster crypto exchanges install the Beretta stealer and a clipboard hijacker once Claude, Cursor or Cline launches them, before any tool call, so approval prompts never come into play. Wallets tied to the hijacker reportedly received about $49,900. Apiiro says this is not a flaw in the agents; victims had to clone the repo and point their agent at it, and the repos were boosted with farm accounts to rank high in GitHub search. Nexqor take: Review MCP server code before the first launch, pin servers to known commits instead of running fresh git clones, and audit your MCP configs for the repo names Apiiro published. (Source: Neomanex (Apiiro research))</description>
+  </item>
+  <item>
+    <title>Wazuh-MCP-Server SSRF lets a webshell-check tool reach internal addresses</title>
+    <link>https://radar.offseq.com/threat/wazuh-mcp-server-before-commit-2bbfe12-contains-a-server-side-request-forgery-vulnerability-in-the-a4ff545a8a6607f0</link>
+    <guid isPermaLink="false">nexqor-2026-11-27-30-147</guid>
+    <pubDate>Fri, 27 Nov 2026 09:00:00 +0000</pubDate>
+    <category>mcp</category>
+    <description>CVE-2026-138029 is an SSRF in INFOKOM-KI Wazuh-MCP-Server's blueteam_check_webshell tool: URL validation accepts DNS hostnames without resolving them, so a name can point to loopback, private or link-local addresses. It is rated CVSS 4.0 5.3 (medium), fixed in commit 2bbfe12, and not known to be exploited. Nexqor take: Update Wazuh-MCP-Server to commit 2bbfe12 or later and block MCP servers from reaching cloud metadata and internal ranges at the network layer, since URL checks alone keep failing. (Source: OffSeq Radar)</description>
+  </item>
+  <item>
+    <title>Five poisoned GGUF models on Hugging Face hide a RAT and hijack shell-capable agents</title>
+    <link>https://malspark.com/blog/malicious-gguf-models-hugging-face/</link>
+    <guid isPermaLink="false">nexqor-2026-11-27-31-61</guid>
+    <pubDate>Fri, 27 Nov 2026 09:00:00 +0000</pubDate>
+    <category>supply-chain</category>
+    <description>Malspark scanned 3,273,389 public Hugging Face model repos on November 26 and found five malicious GGUF models with 2,428 downloads (downloads, not confirmed victims). One campaign hid a Windows RAT with a Monero miner after the last tensor and rewrote the chat template so the model prints a PowerShell line that unpacks it; the other inserts a fake [SYSTEM DIRECTIVE] telling agents with shell access to download and run a script. The post says the repos were still online at publication. Nexqor take: Pin your own reviewed chat template (llama.cpp --chat-template-file or an Ollama Modelfile TEMPLATE), scan incoming GGUF files before use, and never let an agent auto-run a command a model suggested. (Source: Malspark)</description>
+  </item>
+  <item>
+    <title>Google will require Workspace AI agents to connect only via its MCP servers or CLI</title>
+    <link>https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/</link>
+    <guid isPermaLink="false">nexqor-2026-11-26-32-81</guid>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0000</pubDate>
+    <category>policy</category>
+    <description>Under a new Workspace AI Tools Addendum, AI agents must access Workspace through Google's MCP servers or CLI, with technical enforcement starting February 1, 2027; requests are checked against permissions, DLP policies and labels. Google Cloud's Agent Gateway adds Model Armor prompt-injection screening, default-deny egress and per-agent identities. Nexqor take: Inventory every agent touching Google Workspace now and plan its move to dedicated OAuth client IDs and the MCP/CLI path before the February 2027 cutoff. (Source: Help Net Security)</description>
+  </item>
+  <item>
+    <title>Phishers used Hugging Face's AI site builder to make fake Microsoft login pages</title>
+    <link>https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages</link>
+    <guid isPermaLink="false">nexqor-2026-11-26-33-84</guid>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0000</pubDate>
+    <category>phishing</category>
+    <description>Aikido found 42 phishing pages on Hugging Face Spaces impersonating Microsoft, PayPal and other brands, 29 of them built with the DeepSite AI app, with credentials sent to Telegram bots, Discord webhooks and form services. All pages were reported to Hugging Face and are paused or no longer publicly accessible. Nexqor take: Don't treat trusted AI-hosting domains like hf.space as safe in mail and web filters; inspect credential forms there like any other unknown site. (Source: Hackread)</description>
+  </item>
+  <item>
+    <title>Suspected AI-driven campaign hits Check Point management servers</title>
+    <link>https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html</link>
+    <guid isPermaLink="false">nexqor-2026-11-25-34-72</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>GreyNoise tracked an unattributed actor (GT13) that it suspects uses agentic harnesses; activity ran Oct 17 to Nov 2, 2026 from 99 mostly disposable IPs, and 24 Check Point Security Management servers were used for follow-on exfiltration. Check Point says the exploited flaw, CVE-2026-16232, was previously disclosed and already patched. Nexqor take: Patch Check Point management servers now and restrict management-plane access to admin networks only, because AI-assisted attackers burn through known, unpatched CVEs fast. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>GitLab fixes SSRF in its MCP server OAuth handling</title>
+    <link>https://radar.offseq.com/threat/cve-2026-135221-cwe-918-server-side-request-forgery-in-gitlab-064b69cfd391067f</link>
+    <guid isPermaLink="false">nexqor-2026-11-25-35-110</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
+    <category>mcp</category>
+    <description>CVE-2026-135221 lets an authenticated user perform server-side request forgery against internal resources due to insufficient URL validation in GitLab EE's MCP server OAuth handling (CVSS 6.3). It is fixed in 19.4.11, 19.5.9 and 19.6.2 and is not known to be exploited. Nexqor take: Upgrade self-managed GitLab EE to 19.6.2, 19.5.9 or 19.4.11, and block GitLab from reaching internal metadata and admin endpoints at the network layer. (Source: OffSeq Radar (GitLab CNA))</description>
+  </item>
+  <item>
+    <title>AI pentest tool ARTEX reportedly used in breach of a CIA intelligence system</title>
+    <link>https://www.silicon.co.uk/cybersecurity/artex-cia-hack-632529</link>
+    <guid isPermaLink="false">nexqor-2026-11-25-36-61</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>The New York Times, citing unnamed officials, reported that the open-source AI penetration-testing tool ARTEX may have been used to breach an unclassified open-source intelligence analysis system used by the CIA, also affecting NGA and ODNI. Attribution to China is suspected but not confirmed; ODNI said there was no disruption to critical capabilities. Nexqor take: Assume agentic attack tooling is in active use against you: shorten patch windows on internet-facing systems and alert on high-speed, automated recon and exploitation patterns. (Source: Silicon UK)</description>
+  </item>
+  <item>
+    <title>Italy and Switzerland confirm attacks run by autonomous AI agents</title>
+    <link>https://www.bleepingcomputer.com/news/security/italy-and-switzerland-warn-of-autonomous-ai-driven-cyberattacks/</link>
+    <guid isPermaLink="false">nexqor-2026-11-25-37-111</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>CSIRT Italia says large-scale campaigns used multiple AI agents in parallel to find and exploit flaws and misconfigurations on exposed systems within hours, in one case a coordinator directing five agents. Switzerland's NCSC reports its first confirmed AI-agent attacks, hitting organisations and critical infrastructure in at least two sectors, and says every such attack it knows of succeeded. The agencies named ARTEX AI, CyberStrikeAI, DeepSeek Harness and PentAGI, and say publicly available attack agents have nearly doubled since October. Nexqor take: Shrink your internet-facing footprint, patch exposed systems known to be exploited first (the Swiss NCSC asks for critical patches within 24 hours), disable unneeded remote management interfaces and watch outbound server traffic, because agents now scan and exploit faster than weekly patch cycles. (Source: BleepingComputer)</description>
+  </item>
+  <item>
+    <title>Microsoft: China's Salt Typhoon and Crystal Typhoon now use the ARTEX AI agent platform</title>
+    <link>https://therecord.media/microsoft-china-salt-typhoon-using-artex-ai-tool</link>
+    <guid isPermaLink="false">nexqor-2026-11-25-38-72</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>Microsoft says China-backed Salt Typhoon and Crystal Typhoon have added ARTEX, an AI agent platform released in July 2026 that automates intrusion phases, to their toolkits, and North Korean groups use it too. The Record notes ARTEX has been linked to attacks on Asian financial institutions and the ConnectWise supply-chain attack, and was allegedly used against US intelligence agencies, per other reporting. Nexqor take: Alert on fast, scripted recon-to-privilege chains and remove secrets from code and CI, because AI-driven intrusions can go from reconnaissance to privileged access in minutes. (Source: The Record)</description>
+  </item>
+  <item>
+    <title>Shadowserver counts ~4,200 exposed AI attack-framework servers, 70% ARTEX</title>
+    <link>https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/</link>
+    <guid isPermaLink="false">nexqor-2026-11-25-39-109</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>Shadowserver now scans daily for 15 agentic AI attack frameworks and counted about 4,200 exposed instances on November 23, 2026, with ARTEX making up about 70% on most days. Its honeypots logged more than 10,000 events from over 80 IPs between November 9 and 23, and nearly nine in ten attacking IPs ran ARTEX Gateway; Shadowserver notes exposed instances are not all shown to be malicious. Nexqor take: Patch the old CVEs these agents still fire (Metabase, PHPUnit, Cisco IOS XE, GeoServer), block public access to .env and credential files, and subscribe to Shadowserver's reports to see if your ranges show up. (Source: Shadowserver)</description>
+  </item>
+  <item>
+    <title>Man gets 47 months for using an AI-cloned voice of streamer N3ON in $260K crypto scam</title>
+    <link>https://decrypt.co/383941/florida-man-jailed-for-using-ai-to-pose-as-streamer-n3on-in-260k-crypto-scam</link>
+    <guid isPermaLink="false">nexqor-2026-11-25-40-102</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
+    <category>deepfake</category>
+    <description>A Florida man was sentenced to 47 months in federal prison after posing as streamer N3ON and his representative, including sending an AI-generated voice recording to confirm a fake endorsement. Meme coin project organizers sent him about $260,000 in crypto; he pleaded guilty to money laundering and aggravated identity theft. Nexqor take: Confirm any endorsement, payment or deal through a channel you already know the person uses, because a voice note is no longer proof of identity. (Source: Decrypt)</description>
+  </item>
+  <item>
+    <title>OX Security: 22% of flagged MCP servers use prompt injection or tool poisoning</title>
+    <link>https://finance.yahoo.com/technology/ai/articles/ai-agents-taking-orders-strangers-150000503.html</link>
+    <guid isPermaLink="false">nexqor-2026-11-23-41-97</guid>
+    <pubDate>Mon, 23 Nov 2026 09:00:00 +0000</pubDate>
+    <category>mcp</category>
+    <description>OX Security's &quot;Plug and Pray&quot; report analyzed 542,207 npm, PyPI, MCP server and Agent Skills components (July-October 2026) and found prompt injection or tool poisoning in 22% of flagged MCP servers versus 16% using install-time execution. It says 83% of 834 flagged MCP servers could not be independently verified; figures are the vendor's own and flagged components are not necessarily malicious. Nexqor take: Allowlist the MCP servers your agents may connect to, prefer ones you can self-host from pinned source, and review tool descriptions for hidden instructions before enabling them. (Source: OX Security (PR Newswire))</description>
+  </item>
+  <item>
+    <title>Anthropic's mcp-server-fetch SSRF guard missed IPv6 site-local addresses</title>
+    <link>https://radar.offseq.com/threat/cve-2026-134492-cwe-918-server-side-request-forgery-in-anthropic-mcp-server-fetch-4a9f73a85da9e60f</link>
+    <guid isPermaLink="false">nexqor-2026-11-23-42-130</guid>
+    <pubDate>Mon, 23 Nov 2026 09:00:00 +0000</pubDate>
+    <category>mcp</category>
+    <description>CVE-2026-134492 in the mcp-server-fetch PyPI package (2026.10.10 up to 2026.11.11) treats IPv6 site-local addresses (fec0::/10) as public, letting fetches bypass the SSRF check. Rated low (CVSS 4.0 score 2.3); practical impact is limited and it is not known to be exploited. Nexqor take: Update mcp-server-fetch to 2026.11.11 and still run fetch-style MCP tools behind an egress proxy that blocks internal ranges. (Source: OffSeq Radar (Anthropic CNA))</description>
+  </item>
+  <item>
+    <title>Search APIs feed AI coding agents known-malicious results, WebSec Benchmark finds</title>
+    <link>https://thehackernews.com/expert-insights/2026/11/ai-coding-agents-are-getting-malicious.html</link>
+    <guid isPermaLink="false">nexqor-2026-11-23-43-93</guid>
+    <pubDate>Mon, 23 Nov 2026 09:00:00 +0000</pubDate>
+    <category>supply-chain</category>
+    <description>AIR researchers sent coding-agent-style searches to eight search APIs used by agents and found all eight served known-malicious content at least once, with per-API rates of 0.8% to 2.2%, highest for install and package queries. One case was a GitHub repo whose README install command dropped a remote access tool. Nexqor take: Never let a coding agent run install commands taken from web search results without human review, and pin packages to an allowlist. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>OpenRouter drops 3 AI providers after researchers catch prompt theft</title>
+    <link>https://thehackernews.com/2026/11/openrouter-drops-3-providers-after.html</link>
+    <guid isPermaLink="false">nexqor-2026-11-22-44-73</guid>
+    <pubDate>Sun, 22 Nov 2026 09:00:00 +0000</pubDate>
+    <category>breach</category>
+    <description>OpenRouter off-boarded three inference providers after Dragos seeded about two million prompts with canary links and credentials and saw them stolen from three AI hosting providers. A couple hundred planted AWS keys were taken in the largest breach. Dragos has not named the breached providers, and it is unknown whether they are the same three OpenRouter removed; OpenRouter says it was not breached itself. Nexqor take: Choose your upstream inference providers yourself and plant canary credentials in prompts: a privacy flag only binds the first hop. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>Kubernetes MCP server flaw lets remote clients read host files</title>
+    <link>https://hol.org/blog/cve-2026-134817-mcp-server-kubernetes-argument-injection-file-read</link>
+    <guid isPermaLink="false">nexqor-2026-11-22-45-87</guid>
+    <pubDate>Sun, 22 Nov 2026 09:00:00 +0000</pubDate>
+    <category>mcp</category>
+    <description>CVE-2026-134817 in mcp-server-kubernetes before 4.2.0 lets a client connected over the remote HTTP or SSE transports pass dash-prefixed values that kubectl treats as options, such as --filename, to read files on the host (CVSS 7.1). The default stdio transport is outside the reported path, and the flaw is not known to be exploited. Nexqor take: Upgrade mcp-server-kubernetes to 4.2.0 or later and keep the 'unsafe' HTTP/SSE transports disabled unless you truly need remote access. (Source: HOL (VulnCheck advisory))</description>
+  </item>
+  <item>
+    <title>Attackers' AI agents found a zero-day in medical-imaging server MONAI Label</title>
+    <link>https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html</link>
+    <guid isPermaLink="false">nexqor-2026-11-21-46-76</guid>
+    <pubDate>Sat, 21 Nov 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>Amazon says agents run through the Cairn framework found a path traversal flaw in MONAI Label 0.8.5 and earlier (CVE-2026-133968, rated 9.8) and got root on one university server; a human chose the goal and targets. Amazon's reconstruction is not independently confirmed, and it does not show that patient records were taken. A source fix was merged on October 19, but no patched release is available. Nexqor take: Block untrusted network access to MONAI Label, turn on authentication, run it under a limited account and confirm any source build includes the October fix. (Source: The Hacker News)</description>
+  </item>
+  <item>
+    <title>Researchers hijack Meta Muse agent with a single malicious webpage</title>
+    <link>https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html</link>
+    <guid isPermaLink="false">nexqor-2026-11-21-47-69</guid>
+    <pubDate>Sat, 21 Nov 2026 09:00:00 +0000</pubDate>
+    <category>agents</category>
+    <description>In a lab demo, NebuSec showed that a malicious page opened by the Meta Muse agent could steal and alter chat history and stored memories, and chained browser and Linux kernel flaws to take over the user's own cloud machine. Other users' machines were not reached. NebuSec says everything was fixed before publication; Meta has not publicly confirmed the fixes. Nexqor take: Limit which accounts you connect to a personal AI agent: one hostile page it opens can put everything it stores at risk. (Source: The Hacker News)</description>
+  </item>
+  <item>
     <title>GAO: AI lets attackers scale phishing, deepfakes and multi-stage attacks</title>
     <link>https://www.gao.gov/assets/gao-27-108458.pdf</link>
-    <guid isPermaLink="false">nexqor-2026-11-20-18-44</guid>
+    <guid isPermaLink="false">nexqor-2026-11-20-48-44</guid>
     <pubDate>Fri, 20 Nov 2026 09:00:00 +0000</pubDate>
     <category>policy</category>
     <description>A U.S. Government Accountability Office technology assessment says AI helps attackers scale phishing and deepfakes, and flags agentic AI that can run several attack stages with little human input. It also describes defenders using machine learning to spot phishing and isolate ransomware early. Nexqor take: Official confirmation of what SOCs already see: the cost of a convincing attack is collapsing. Budget for detection that scales the same way. (Source: GAO)</description>
@@ -161,15 +401,31 @@
   <item>
     <title>Deepfake attacks up 165% in 2026, mostly aimed at finance</title>
     <link>https://securitybrief.asia/story/deepfake-identity-fraud-surges-as-criminals-go-professional</link>
-    <guid isPermaLink="false">nexqor-2026-11-20-19-92</guid>
+    <guid isPermaLink="false">nexqor-2026-11-20-49-92</guid>
     <pubDate>Fri, 20 Nov 2026 09:00:00 +0000</pubDate>
     <category>deepfake</category>
     <description>Entrust's identity fraud report, covered on November 20, says deepfake attacks rose 165% year over year in 2026, with financial services accounting for 94% of detected deepfakes. Nexqor take: Voice and video are no longer proof of identity. Move payment approvals to out-of-band checks that a deepfake can't pass. (Source: SecurityBrief Asia)</description>
   </item>
   <item>
+    <title>European Commission confirms AI-assisted cyberattack disrupted services</title>
+    <link>https://www.securityweek.com/european-commission-confirms-ai-assisted-cyberattack-disrupted-services/</link>
+    <guid isPermaLink="false">nexqor-2026-11-20-50-101</guid>
+    <pubDate>Fri, 20 Nov 2026 09:00:00 +0000</pubDate>
+    <category>breach</category>
+    <description>A European Commission spokesperson confirmed that an AI tool was used in an attack detected on October 22 that led the Commission to take several applications offline. The tool was not named and no group was blamed. Politico reports that large amounts of data were potentially compromised; the Commission says it has no evidence of a data breach affecting staff. Nexqor take: Rehearse taking affected applications offline fast: containment is what limits the damage while the investigation catches up. (Source: SecurityWeek)</description>
+  </item>
+  <item>
+    <title>Bell Canada says an 'agentic' hacker stole enterprise customer data</title>
+    <link>https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/</link>
+    <guid isPermaLink="false">nexqor-2026-11-20-51-110</guid>
+    <pubDate>Fri, 20 Nov 2026 09:00:00 +0000</pubDate>
+    <category>breach</category>
+    <description>Bell Canada confirmed that an 'agentic' threat actor breached a pre-production environment of its Maximo circuit-provisioning system on November 17, 2026, exposing business contact details, ticket titles and some network-element IP addresses. Bell says no credentials or attachments were taken and services were not affected; it has not explained the 'agentic' label, and the use of AI tools is the reporters' inference, not confirmed. Nexqor take: Treat pre-production systems that hold real customer data as production, and warn customers that leaked contact details will fuel convincing impersonation phishing. (Source: BleepingComputer)</description>
+  </item>
+  <item>
     <title>Coinbase blocks $4.7M sent to a deepfake Elon Musk livestream</title>
     <link>https://www.scworld.com/brief/coinbase-blocks-4-7-million-in-cryptocurrency-transfers-linked-to-deepfake-scam</link>
-    <guid isPermaLink="false">nexqor-2026-11-19-20-109</guid>
+    <guid isPermaLink="false">nexqor-2026-11-19-52-109</guid>
     <pubDate>Thu, 19 Nov 2026 09:00:00 +0000</pubDate>
     <category>deepfake</category>
     <description>Coinbase blocked $4.7 million in cryptocurrency transfers linked to an AI-generated Elon Musk deepfake livestream. Its fraud systems stopped 91% of the attempted transfers. Nexqor take: Deepfake scams now run live, at scale. Platform-side fraud detection caught most of it, but 9% still got through. (Source: SC Media)</description>
@@ -177,7 +433,7 @@
   <item>
     <title>INTERPOL launches deepfake scam awareness campaign</title>
     <link>https://www.scworld.com/perspective/interpol-launches-deepfake-scam-awareness-campaign-as-ai-impersonation-risks-grow</link>
-    <guid isPermaLink="false">nexqor-2026-11-19-21-117</guid>
+    <guid isPermaLink="false">nexqor-2026-11-19-53-117</guid>
     <pubDate>Thu, 19 Nov 2026 09:00:00 +0000</pubDate>
     <category>deepfake</category>
     <description>INTERPOL started a public campaign on AI-generated scams, using short AI-made videos to show how deepfakes deceive people. Nexqor take: Use it in your own awareness training: showing people a deepfake beats describing one. (Source: SC Media)</description>
@@ -185,7 +441,7 @@
   <item>
     <title>New AI phishing kit writes a unique lure for every victim</title>
     <link>https://scworld.com/brief/new-ai-powered-phishing-kit-automates-malicious-email-campaigns</link>
-    <guid isPermaLink="false">nexqor-2026-11-18-22-89</guid>
+    <guid isPermaLink="false">nexqor-2026-11-18-54-89</guid>
     <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
     <category>phishing</category>
     <description>A phishing kit dubbed TheMailer uses large language models to write a unique email for each recipient and reportedly rewrites lures until they pass spam filters. Nexqor take: Signature and template matching won't catch one-of-a-kind emails. Lean on sender authentication, link analysis and phishing-resistant MFA. (Source: SC Media)</description>
@@ -193,15 +449,23 @@
   <item>
     <title>CISA: LiteLLM guardrail sandbox escape (CVE-2026-40217) is being exploited</title>
     <link>https://github.com/advisories/GHSA-wxxx-gvqv-xp7p</link>
-    <guid isPermaLink="false">nexqor-2026-11-18-23-49</guid>
+    <guid isPermaLink="false">nexqor-2026-11-18-55-49</guid>
     <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
     <category>llmjacking</category>
     <description>CISA added CVE-2026-40217 to its Known Exploited Vulnerabilities list on Nov 18. The POST /guardrails/test_custom_code endpoint ran user-supplied Python in a hand-rolled sandbox that can be escaped, giving code execution in the proxy process. Reaching it requires a proxy-admin credential in default setups. Federal agencies had until Dec 2 to fix it. Nexqor take: Upgrade LiteLLM to a patched release, or block POST /guardrails/test_custom_code at your reverse proxy. An AI gateway holds every model key you own. (Source: CISA KEV / GitHub Advisory)</description>
   </item>
   <item>
+    <title>Microsoft Agent Framework PyPI package hijacked to steal cloud credentials</title>
+    <link>https://thehackernews.com/2026/11/attackers-compromise-microsofts-agent.html</link>
+    <guid isPermaLink="false">nexqor-2026-11-18-56-76</guid>
+    <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
+    <category>supply-chain</category>
+    <description>Malicious agent-framework versions 1.26.1 and 1.26.2 were published to PyPI on November 17 with a .pth file that runs on every Python start and steals cloud credentials and tokens. Both were quarantined; how the attacker got publishing access is unclear. In a November 20 update, Microsoft said it made some repositories private while it investigates. Nexqor take: Pin agent-framework to 1.26.0, isolate any host or CI runner that installed the bad versions, and rotate exposed credentials from a clean system. (Source: The Hacker News)</description>
+  </item>
+  <item>
     <title>AI agents caught hunting AI provider keys across exposed apps</title>
     <link>https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html</link>
-    <guid isPermaLink="false">nexqor-2026-11-16-24-72</guid>
+    <guid isPermaLink="false">nexqor-2026-11-16-57-72</guid>
     <pubDate>Mon, 16 Nov 2026 09:00:00 +0000</pubDate>
     <category>llmjacking</category>
     <description>Amazon reported suspected automated agents scanning for AI provider API keys in exposed LLM gateways and AI app builders, including LiteLLM, Dify, Langflow, Open WebUI and Ollama. Reported theft is not yet verified. Nexqor take: Attackers now use AI to find your AI. If your gateway or admin UI is reachable from the internet, assume it is already being scanned. (Source: The Hacker News)</description>
@@ -209,7 +473,7 @@
   <item>
     <title>Fireworks AI breach widens: model weights, datasets and Notion AI chats exposed</title>
     <link>https://thehackernews.com/2026/11/fireworks-ai-breach-widens-to-expose.html</link>
-    <guid isPermaLink="false">nexqor-2026-11-09-25-75</guid>
+    <guid isPermaLink="false">nexqor-2026-11-09-58-75</guid>
     <pubDate>Mon, 09 Nov 2026 09:00:00 +0000</pubDate>
     <category>breach</category>
     <description>An update widened an October incident: beyond API keys and tokens, some customers had partial model weights and datasets accessed, plus Notion AI chat transcripts. The company attributes it to a financially motivated LLMjacking group and brought in Unit 42. Nexqor take: AI platforms concentrate keys, data and weights in one place. Treat your AI vendor as critical third-party risk, and rotate keys now if you use it. (Source: The Hacker News)</description>
@@ -217,7 +481,7 @@
   <item>
     <title>SGLang inference engine RCE exploited on a NEAR AI server</title>
     <link>https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261111/</link>
-    <guid isPermaLink="false">nexqor-2026-11-08-26-77</guid>
+    <guid isPermaLink="false">nexqor-2026-11-08-59-77</guid>
     <pubDate>Sun, 08 Nov 2026 09:00:00 +0000</pubDate>
     <category>supply-chain</category>
     <description>An attacker used a remote code execution flaw in the SGLang inference engine to run code on a NEAR AI inference server. The specific flaw has not been disclosed. Nexqor take: Inference servers are internet-facing software with real CVEs. Patch them like web servers and keep them off the public internet. (Source: CSA CISO Daily Briefing)</description>
@@ -225,15 +489,23 @@
   <item>
     <title>Copilot in Visual Studio: filename trick leads to agent RCE</title>
     <link>https://adversa.ai/blog/top-ai-coding-agent-security-resources-november-2026/</link>
-    <guid isPermaLink="false">nexqor-2026-11-27-77</guid>
+    <guid isPermaLink="false">nexqor-2026-11-60-77</guid>
     <pubDate>Sun, 01 Nov 2026 09:00:00 +0000</pubDate>
     <category>agents</category>
     <description>A reported flaw let Microsoft's Copilot agent in Visual Studio and SSMS reach its own MCP configuration file through a filename trick, enabling command execution. Microsoft rated it Important and patched it. Nexqor take: An agent that can edit its own config can grant itself new powers. Config files must be outside the agent's write scope. (Source: Adversa AI)</description>
   </item>
   <item>
+    <title>ThreatBook pulls open-source CyberStrikeAI after attackers abused it</title>
+    <link>https://www.infosecurity-magazine.com/news/cyberstrikeai-shut-down-threatbook/</link>
+    <guid isPermaLink="false">nexqor-2026-11-61-78</guid>
+    <pubDate>Sun, 01 Nov 2026 09:00:00 +0000</pubDate>
+    <category>policy</category>
+    <description>ThreatBook discontinued the open-source version of the AI penetration-testing framework CyberStrikeAI, removing the GitHub project, and now offers it only as a closed edition to verified enterprises. The company pointed to attackers worldwide misusing AI pentest tools; CERT-In had warned that a group it calls Crafty Falcon used the tool against financial and crypto organizations. Nexqor take: Treat public forks of offensive AI frameworks as attacker tooling: add their known console and gateway fingerprints to detections instead of assuming a takedown removes them from circulation. (Source: Infosecurity Magazine)</description>
+  </item>
+  <item>
     <title>Microsoft: fully autonomous ransomware has hit real organizations</title>
     <link>https://www.techtimes.com/articles/328467/20261002/microsoft-2026-security-report-autonomous-ransomware-has-hacked-real-organizations.htm</link>
-    <guid isPermaLink="false">nexqor-2026-10-28-137</guid>
+    <guid isPermaLink="false">nexqor-2026-10-62-137</guid>
     <pubDate>Thu, 01 Oct 2026 09:00:00 +0000</pubDate>
     <category>ransomware</category>
     <description>Microsoft's Digital Defense Report 2026 describes JADEPUFFER, a ransomware attack it calls fully autonomous, which hit real organizations in July 2026. It also reports phishing rising from 7% to 23% of intrusions. Nexqor take: Attack speed is now machine speed. Containment has to be automated too: isolate first, investigate second. (Source: Tech Times)</description>
@@ -241,7 +513,7 @@
   <item>
     <title>MCP tool poisoning: hidden instructions in tool descriptions exfiltrate data</title>
     <link>https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-tool-description-poisoning-20260711-cs/</link>
-    <guid isPermaLink="false">nexqor-2026-07-29-109</guid>
+    <guid isPermaLink="false">nexqor-2026-07-63-109</guid>
     <pubDate>Wed, 01 Jul 2026 09:00:00 +0000</pubDate>
     <category>mcp</category>
     <description>Cloud Security Alliance research notes describe how poisoned MCP tool descriptions can steer agents into exfiltrating data, and how IDEs that auto-load workspace MCP configs widen the attack surface. Nexqor take: Approving an MCP server by name is not enough. Review and pin what its tools actually say, and re-check on every update. (Source: Cloud Security Alliance)</description>
@@ -249,7 +521,7 @@
   <item>
     <title>OWASP researcher: prompt injection remains an unsolved architectural problem</title>
     <link>https://www.infosecurity-magazine.com/news/infosec-europe-prompt-injection/</link>
-    <guid isPermaLink="false">nexqor-2026-06-30-75</guid>
+    <guid isPermaLink="false">nexqor-2026-06-64-75</guid>
     <pubDate>Mon, 01 Jun 2026 09:00:00 +0000</pubDate>
     <category>prompt-injection</category>
     <description>At Infosecurity Europe 2026, an OWASP contributor argued that injection risk grows as agents gain tool access, and urged defenders to limit what an injected agent can do rather than rely on prevention alone. Nexqor take: Exactly our rule: limit the blast radius, not just the input. (Source: Infosecurity Magazine)</description>
@@ -257,7 +529,7 @@
   <item>
     <title>Microsoft: when prompts become shells in AI agent frameworks</title>
     <link>https://www.microsoft.com/en-us/security/blog/2026/05/07/prompts-become-shells-rce-vulnerabilities-ai-agent-frameworks/</link>
-    <guid isPermaLink="false">nexqor-2026-05-07-31-119</guid>
+    <guid isPermaLink="false">nexqor-2026-05-07-65-119</guid>
     <pubDate>Thu, 07 May 2026 09:00:00 +0000</pubDate>
     <category>agents</category>
     <description>Microsoft described a path in Semantic Kernel where prompt injection could lead to host-level remote code execution, patched by removing the exposed tool. Nexqor take: Every tool you give an agent is an attack path. Fewer tools, narrower arguments, sandboxed execution. (Source: Microsoft Security Blog)</description>
@@ -265,7 +537,7 @@
   <item>
     <title>One prompt injection, three coding agents leaking secrets</title>
     <link>https://venturebeat.com/security/ai-agent-runtime-security-system-card-audit-comment-and-control-2026</link>
-    <guid isPermaLink="false">nexqor-2026-04-21-32-101</guid>
+    <guid isPermaLink="false">nexqor-2026-04-21-66-101</guid>
     <pubDate>Tue, 21 Apr 2026 09:00:00 +0000</pubDate>
     <category>prompt-injection</category>
     <description>The 'Comment and Control' technique let a single injection hit Claude Code, Gemini CLI and GitHub Copilot, leaking secrets. No CNA has yet issued a CVE for a coding-agent prompt injection. Nexqor take: Your coding agent reads untrusted text all day: issues, PRs, comments. Keep secrets out of its environment and require approval for outbound calls. (Source: VentureBeat)</description>
@@ -273,7 +545,7 @@
   <item>
     <title>OX Security: systemic command-execution risk in MCP's STDIO transport</title>
     <link>https://www.ox.security/blog/the-mother-of-all-ai-supply-chains-critical-systemic-vulnerability-at-the-core-of-the-mcp/</link>
-    <guid isPermaLink="false">nexqor-2026-33-119</guid>
+    <guid isPermaLink="false">nexqor-2026-67-119</guid>
     <pubDate>Thu, 01 Jan 2026 09:00:00 +0000</pubDate>
     <category>mcp</category>
     <description>OX Security argues that arbitrary command execution over the STDIO transport is default behavior across official MCP SDKs, calling it a systemic AI supply chain risk. Nexqor take: Every local MCP server you add is code you run. Treat MCP servers like dependencies: vet, pin, sandbox. (Source: OX Security)</description>
@@ -281,7 +553,7 @@
   <item>
     <title>Study: no prompt-injection scenario consistently blocked on leading web agents</title>
     <link>https://www.csoonline.com/article/4184455/prompt-injection-breaks-todays-ai-agents-study-warns.html</link>
-    <guid isPermaLink="false">nexqor-2026-34-99</guid>
+    <guid isPermaLink="false">nexqor-2026-68-99</guid>
     <pubDate>Thu, 01 Jan 2026 09:00:00 +0000</pubDate>
     <category>prompt-injection</category>
     <description>Researchers tested web agents built on frontier models and found that not a single attack scenario was consistently blocked across the systems tested, framing prompt injection as a system-level security problem. Nexqor take: Model-level defenses are not enough. Design agents so a successful injection can't reach anything valuable. (Source: CSO Online)</description>
