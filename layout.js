@@ -2,7 +2,7 @@
 (function () {
   const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
   const links = [
-    ['news', 'News'], ['threatmap', '3D Map'], ['playbook', 'Playbook'], ['checklist', 'Checklist'], ['tools', 'Scanner'], ['resources', 'Resources'], ['glossary', 'Glossary']
+    ['news', 'News'], ['digest', 'Digest'], ['threatmap', '3D Map'], ['playbook', 'Playbook'], ['checklist', 'Checklist'], ['tools', 'Scanner'], ['resources', 'Resources'], ['glossary', 'Glossary']
   ];
   const nav = document.createElement('nav');
   nav.innerHTML = `<div class="wrap">
@@ -33,8 +33,14 @@ window.nxNews = async function (el, opts = {}) {
   catch (e) { el.innerHTML = '<p class="mono" style="color:var(--muted)">News feed unavailable.</p>'; return; }
   items.sort((a, b) => b.date.localeCompare(a.date));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const st = { cat: 'all', sev: 'all', q: '' };
   const draw = (cat) => {
-    const list = items.filter(i => !cat || cat === 'all' || i.category === cat).slice(0, opts.limit || 999);
+    if (cat) st.cat = cat;
+    const q = st.q.toLowerCase();
+    const list = items.filter(i => (st.cat === 'all' || i.category === st.cat) && (st.sev === 'all' || i.severity === st.sev) &&
+      (!q || (i.title + ' ' + i.summary + ' ' + i.source + ' ' + i.category).toLowerCase().includes(q))).slice(0, opts.limit || 999);
+    if (opts.count) opts.count.textContent = `${list.length} of ${items.length} incidents`;
+    if (!list.length) { el.innerHTML = '<p class="mono" style="color:var(--muted)">Nothing matches. Try another filter.</p>'; return; }
     el.innerHTML = list.map(i => `<article class="item reveal">
       <div><div class="d">${esc(i.date)}</div><span class="sev ${esc(i.severity)}">${esc(i.severity.toUpperCase())}</span></div>
       <div><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p>
@@ -53,4 +59,15 @@ window.nxNews = async function (el, opts = {}) {
       draw(b.dataset.c);
     };
   }
+  if (opts.sev) {
+    const sevs = ['all', 'critical', 'high', 'medium', 'low'].filter(s => s === 'all' || items.some(i => i.severity === s));
+    opts.sev.innerHTML = sevs.map(s => `<button class="chip${s === 'all' ? ' on' : ''}" data-s="${s}">${s === 'all' ? 'any severity' : s}</button>`).join('');
+    opts.sev.onclick = e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      opts.sev.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+      st.sev = b.dataset.s; draw();
+    };
+  }
+  if (opts.search) opts.search.oninput = () => { st.q = opts.search.value.trim(); draw(); };
+  if (opts.count) draw();
 };

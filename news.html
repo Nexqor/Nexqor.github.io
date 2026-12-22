@@ -11,13 +11,16 @@
  <div class="tag mono">// LIVE FEED · AI THREAT INTEL</div>
  <h1>AI SECURITY <span>NEWS.</span></h1>
  <p class="lead">Every AI hack, leak and patch that matters, sourced, rated, and with one line on what to do about it.</p>
- <div class="cta"><a class="btn" href="feed.xml">RSS feed</a><a class="btn solid" href="https://x.com/whyNexqor" target="_blank" rel="noopener">Daily on 𝕏</a></div>
+ <div class="cta"><a class="btn" href="digest.html">Weekly digest</a><a class="btn" href="feed.xml">RSS feed</a><a class="btn solid" href="https://x.com/whyNexqor" target="_blank" rel="noopener">Daily on 𝕏</a></div>
 </div></header>
 <section><div class="wrap">
+ <input class="search" id="q" type="search" placeholder="Search incidents: ARTEX, MCP, LiteLLM, deepfake..." aria-label="Search incidents">
+ <div class="filters" id="sev"></div>
  <div class="filters" id="filters"></div>
+ <p class="mono" id="count" style="color:var(--muted);font-size:14px;margin:0 0 18px"></p>
  <div class="news" id="news"></div>
  <p class="mono" style="color:var(--muted);margin-top:30px;font-size:14px">Scope of ongoing incidents can change. Always check the linked source for the latest update.</p>
 </div></section>
-<script src="layout.js?v=4"></script>
-<script>nxNews(document.getElementById('news'),{filters:document.getElementById('filters')})</script>
+<script src="layout.js?v=5"></script>
+<script>nxNews(document.getElementById('news'),{filters:document.getElementById('filters'),sev:document.getElementById('sev'),search:document.getElementById('q'),count:document.getElementById('count')})</script>
 </body></html>

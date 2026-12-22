@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly AI Security Digest · Nexqor</title>
+<meta name="description" content="Every week of AI security in one page: how many incidents, what was critical, which attack classes moved, and the one thing to do about it.">
+<meta property="og:title" content="Weekly AI Security Digest · Nexqor"><meta property="og:image" content="https://nexqor.github.io/banner.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@whyNexqor">
+<link rel="icon" href="avatar.jpg"><link rel="stylesheet" href="style.css?v=7">
+<link rel="alternate" type="application/rss+xml" title="Nexqor AI Security News" href="feed.xml">
+<style>
+.wk{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px;margin-bottom:22px}
+.wk-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.wk-h h2{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(26px,3.4vw,36px);margin:0;letter-spacing:.5px}
+.wk-stats{display:flex;gap:18px;font:13px Consolas,monospace;color:var(--muted)}
+.wk-stats b{color:#fff;font-size:18px;margin-right:4px}
+.wk-stats .c b{color:#ff2d55}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:0 0 18px;background:#2a0a12}
+.bar i{display:block;height:100%}
+.wk ol{margin:0;padding-left:22px}
+.wk li{margin:0 0 12px;color:var(--muted)}
+.wk li b{color:#fff}
+.wk li .sev{font:11px Consolas,monospace;padding:2px 6px;border-radius:3px;margin-right:6px;background:rgba(196,18,55,.18);color:#d8324f}
+.wk li .sev.critical{background:#c41237;color:#fff}
+.wk li a{color:var(--cyan)}
+.cats{margin-top:14px;font:13px Consolas,monospace;color:var(--muted)}
+.cats span{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:3px 10px;margin:4px 6px 0 0}
+.todo{margin-top:16px;border-left:2px solid var(--cyan);padding-left:12px;color:#fff}
+</style>
+</head><body>
+<header class="page-hero"><div class="wrap">
+ <div class="tag mono">// WEEK BY WEEK · BUILT FROM TRACKED INCIDENTS</div>
+ <h1>WEEKLY AI SECURITY <span>DIGEST.</span></h1>
+ <p class="lead">One week per card: how many incidents, what was critical, which attack classes moved, and the one thing to do on Monday.</p>
+ <div class="cta"><a class="btn" href="news.html">All news</a><a class="btn solid" href="https://x.com/whyNexqor" target="_blank" rel="noopener">Daily on 𝕏</a></div>
+</div></header>
+<section><div class="wrap" id="weeks"><p class="mono" style="color:var(--muted)">Loading…</p></div></section>
+<script src="layout.js?v=5"></script>
+<script>
+(async () => {
+  const el = document.getElementById('weeks');
+  let items = [];
+  try { items = await (await fetch('news.json', { cache: 'no-store' })).json(); } catch (e) { el.innerHTML = '<p class="mono">Feed unavailable.</p>'; return; }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // only items with an exact day can be placed in a week
+  const dated = items.filter(i => /^\d{4}-\d{2}-\d{2}$/.test(i.date));
+  const monday = d => { const x = new Date(d + 'T00:00:00Z'); const k = (x.getUTCDay() + 6) % 7; x.setUTCDate(x.getUTCDate() - k); return x; };
+  const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const weeks = new Map();
+  for (const i of dated) { const m = monday(i.date).toISOString().slice(0, 10); (weeks.get(m) || weeks.set(m, []).get(m)).push(i); }
+  const W = { critical: 4, high: 3, medium: 2, low: 1 };
+  const COL = { critical: '#ff2d55', high: '#c41237', medium: '#ff8fa3', low: '#3fe3ff' };
+  const ACT = {
+    agents: 'Patch internet-facing systems within days and automate isolation: AI-driven intrusions move in minutes.',
+    mcp: 'Allowlist and pin your MCP servers, and audit configs with mcp-audit.',
+    'supply-chain': 'Pin dependencies and models, scan artifacts, and never run unreviewed MCP servers or GGUF templates.',
+    llmjacking: 'Take AI gateways off the internet, scope keys, set spend alerts per key.',
+    'prompt-injection': 'Keep untrusted content and powerful tools out of the same agent session.',
+    breach: 'Assume AI-assisted attackers find exposed admin panels fast: inventory and close them.',
+    deepfake: 'Move payment and access approvals to out-of-band checks a deepfake cannot pass.',
+    phishing: 'Lean on phishing-resistant MFA: one-of-a-kind AI lures beat template filters.',
+    ransomware: 'Automate containment: isolate first, investigate second.',
+    policy: 'Map new guidance to your controls before auditors ask.'
+  };
+  const html = [...weeks.keys()].sort().reverse().map(m => {
+    const list = weeks.get(m).sort((a, b) => W[b.severity] - W[a.severity] || b.date.localeCompare(a.date));
+    const start = new Date(m + 'T00:00:00Z'), end = new Date(start); end.setUTCDate(end.getUTCDate() + 6);
+    const n = s => list.filter(i => i.severity === s).length;
+    const cats = {}; list.forEach(i => cats[i.category] = (cats[i.category] || 0) + 1);
+    const topCat = Object.entries(cats).sort((a, b) => b[1] - a[1])[0][0];
+    const bar = ['critical', 'high', 'medium', 'low'].map(s => n(s) ? `<i style="width:${n(s) / list.length * 100}%;background:${COL[s]}"></i>` : '').join('');
+    return `<article class="wk reveal">
+      <div class="wk-h"><h2>${fmt(start)} – ${fmt(end)} ${end.getUTCFullYear()}</h2>
+        <div class="wk-stats"><span><b>${list.length}</b>incidents</span><span class="c"><b>${n('critical')}</b>critical</span><span><b>${n('high')}</b>high</span></div></div>
+      <div class="bar" aria-hidden="true">${bar}</div>
+      <ol>${list.slice(0, 5).map(i => `<li><span class="sev ${esc(i.severity)}">${esc(i.severity.toUpperCase())}</span><b>${esc(i.title)}</b><br>${esc(i.take)} <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.source)} ↗</a></li>`).join('')}</ol>
+      ${list.length > 5 ? `<p class="mono" style="color:var(--muted);font-size:13px;margin:6px 0 0">+${list.length - 5} more this week in <a href="news.html" style="color:var(--cyan)">news</a></p>` : ''}
+      <div class="cats">${Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, k]) => `<span>#${esc(c)} ${k}</span>`).join('')}</div>
+      <div class="todo"><b class="mono" style="color:var(--cyan)">Monday move:</b> ${esc(ACT[topCat] || 'Review the critical items above against your own stack.')}</div>
+    </article>`;
+  }).join('');
+  el.innerHTML = html || '<p class="mono">No dated incidents yet.</p>';
+  window.nxReveal && window.nxReveal();
+})();
+</script>
+</body></html>
