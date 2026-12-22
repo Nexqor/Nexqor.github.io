@@ -164,7 +164,7 @@ nexqor — cyber analyst, writer, signal over noise
 nxNews(document.getElementById('latest-news'),{limit:3});
 fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(items=>{
  const w={critical:4,high:3,medium:2,low:1};
- const recent=items.filter(i=>i.date>='2026-11');
+ const recent=items.filter(i=>i.date>=new Date().toISOString().slice(0,7));
  const score=recent.reduce((s,i)=>s+w[i.severity],0);
  const lv=score>=30?['SEVERE','#c41237',5]:score>=20?['HIGH','#d63a52',4]:score>=12?['ELEVATED','#ffb020',3]:score>=6?['GUARDED','#3fe3ff',2]:['LOW','#7dff9a',1];
  const el=document.getElementById('lvl');el.textContent=lv[0];el.style.color=lv[1];el.style.textShadow='0 0 30px '+lv[1];

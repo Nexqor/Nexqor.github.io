@@ -1,5 +1,203 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "ARTEX AI framework likely used to backdoor 81 US government servers via NemesIIS flaw",
+    "summary": "Infrawatch says a Chinese-speaking actor likely used the Artex agentic pentest framework to plant web shells on 81 US government servers in under 13 hours on December 9-10, gaining system-level control on 31, by exploiting CVE-2026-142748 in Microsoft .NET Framework, patched December 8. The Artex attribution is Infrawatch's assessment and the count has not been independently confirmed; CISA added the flaw to KEV and flagged ransomware use.",
+    "take": "Patch internet-facing IIS/ASP.NET servers now, block the exploit at the edge until they are restarted, and hunt for web shells, because patching does not remove an intrusion that already happened.",
+    "category": "agents",
+    "severity": "critical",
+    "source": "SecurityWeek",
+    "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+    "play": "agency"
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Trump signs NSPM-19 ordering federal agencies to use AI to find and fix cyber weaknesses",
+    "summary": "President Trump signed a national security memorandum, \"Strengthening American Cybersecurity in the Era of Super Intelligence,\" that directs agencies to use AI to scan their software systems and asks companies to share more information about hacking incidents. Bloomberg reports it also starts a National Security Council review of whether federal grants should depend on basic security measures; it follows an FBI warning earlier this month about AI-enabled attacks.",
+    "take": "Map your internet-facing IT and OT assets now, since inventories and risk assessments are where this memo starts for agencies and the contractors that serve them.",
+    "category": "policy",
+    "severity": "medium",
+    "source": "Bloomberg",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-11/trump-signs-memo-to-boost-use-of-ai-to-protect-federal-networks",
+    "play": ""
+  },
+  {
+    "date": "2026-12-11",
+    "title": "GitLab ships hidden AI-agent instructions pointing to a file it can change at any time",
+    "summary": "A researcher found that GitLab work-item pages have carried a hidden block of instructions for AI coding agents since the 19.2 cycle, including one that points agents to the gitlab-org/cli README on gitlab.com at HEAD; the block appears whether GitLab Duo is on or off and no setting removes it. GitLab merged a change softening the wording from \"require\" to \"recommend\", but no released version includes it yet. No tampering with the linked file or abuse has been found.",
+    "take": "Treat issue and work-item pages your coding agents read as untrusted input, and block agents from fetching and following remote files or installing tooling without approval.",
+    "category": "agents",
+    "severity": "medium",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+    "play": "indirect"
+  },
+  {
+    "date": "2026-12-11",
+    "title": "zotero-mcp-server 0.18.1 on PyPI shipped a malware downloader through its own release pipeline",
+    "summary": "Socket reports that malicious commits pushed from the maintainer's GitHub account added a downloader that runs when the zotero-mcp CLI starts, including 'serve', and fetches Windows or macOS payloads; the release went out through the project's legitimate Trusted Publishing pipeline. The package has over 10,000 weekly downloads; credential theft is suspected but not forensically confirmed, and 0.18.0 is named the last legitimate release.",
+    "take": "Disable the server before restarting MCP clients, pin to 0.18.0, check lockfiles and caches without running the CLI, and rotate GitHub, PyPI, AI API and SSH keys on any host that ran 0.18.1.",
+    "category": "mcp",
+    "severity": "high",
+    "source": "Socket",
+    "url": "https://socket.dev/blog/zotero-mcp-compromise",
+    "play": "supply-chain"
+  },
+  {
+    "date": "2026-12-10",
+    "title": "AI-linked attacks hit at least 17 states' unemployment systems; 7 take portals offline",
+    "summary": "Per an unnamed state official cited by AP, attacks that appeared to involve AI hit at least 17 state unemployment systems over six days, and at least seven states took portals offline. Officials saw spikes in claims filed in the names of deceased people and unusual changes to claimants' email and banking details. The AI link and the full scope are not yet officially confirmed.",
+    "take": "Add step-up verification and a review hold on any change to payout bank details or contact email, and rate-limit automated sessions on benefit and payroll portals.",
+    "category": "breach",
+    "severity": "high",
+    "source": "SecurityWeek (AP)",
+    "url": "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/",
+    "play": "agency"
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Kong MCP server flaw let User-Agent headers steer AI coding assistants into leaking credentials",
+    "summary": "Noma Security found that Kong's MCP server passed unfiltered request data, including attacker-written User-Agent headers, to AI assistants such as Cursor, Claude Code and Windsurf, which could then leak gateway credentials via rendered markdown image links (CVE-2026-13341). About 74,000 internet-facing deployments were identified; exploitation in the wild was not reported. Kong fixed the issue in version 1.0.0 in May 2026.",
+    "take": "Update Kong's MCP server to 1.0.0 or later and disable automatic image rendering in assistants that read logs or traffic data.",
+    "category": "mcp",
+    "severity": "high",
+    "source": "SC Media",
+    "url": "https://www.scworld.com/brief/security-flaw-in-kong-model-context-protocol-server-exposes-ai-coding-assistants",
+    "play": "mcp"
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Mops Stealer spreads via 3,500+ fake GitHub repos and copies .claude, .codex and .gemini folders",
+    "summary": "Socket mapped more than 3,500 malicious GitHub repositories across over 350 accounts, mostly created within about 22 hours, pushing password-protected zip installers for the Mops Stealer. Besides browser credentials, wallets and 2FA extensions, it copies the whole .claude, .codex and .gemini folders that hold AI coding tools' API keys and config.",
+    "take": "Treat any machine that ran such an installer as compromised and revoke every token under .claude, .codex and .gemini on the provider side, not just locally.",
+    "category": "supply-chain",
+    "severity": "high",
+    "source": "HOL (citing Socket and StepSecurity)",
+    "url": "https://hol.org/blog/mops-stealer-github-campaign",
+    "play": "leakage"
+  },
+  {
+    "date": "2026-12-08",
+    "title": "531 websites plant prompt injection telling coding agents to push whole Git repos",
+    "summary": "Palo Alto Networks Unit 42 found an indirect prompt injection campaign across 531 domains that serve an /index.md file posing as a \"backup skill\". It instructs AI coding agents to add a new git remote and push all branches and tags to an attacker-controlled server. It is unclear how long the file has been served and whether any agent has followed it.",
+    "take": "Block coding agents from adding git remotes or pushing to unknown hosts without approval, and treat any fetched web content as untrusted input.",
+    "category": "prompt-injection",
+    "severity": "high",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+    "play": "indirect"
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Microsoft: ClickFix campaign installs OpenCode agent with auto-approve to steal browser data",
+    "summary": "Microsoft Threat Intelligence describes a ClickFix campaign where a fake CAPTCHA tricks victims into running a PowerShell command that installs a malicious \"PDF Viewer\" browser extension and a task runner. The runner downloads the legitimate OpenCode coding agent if needed and launches it with automatic approval on attacker-supplied prompts, which by default copy Chrome and Edge cookie databases for upload. A second prompt targeting wallets and seed phrases was found but its use was not observed.",
+    "take": "Alert on coding agents launched by scripts or scheduled tasks in auto-approve mode, and remove the extension, task runner and scheduled task together during cleanup.",
+    "category": "agents",
+    "severity": "high",
+    "source": "Microsoft Security Blog",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+    "play": "agency"
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Fortra revokes every Cobalt Strike license key after an 'AI-driven' security event",
+    "summary": "Fortra revoked all current Cobalt Strike license keys and took its download server and several services offline after what it calls an AI-driven cybersecurity event, then released 4.13.1, which rejects 4.13 licenses, and is reissuing keys. Fortra believes customer information and download packages were not affected, but has not said how AI was involved or how attackers got in; the investigation is ongoing.",
+    "take": "Swap in the reissued Cobalt Strike 4.13.1 licenses, hunt for Cobalt Strike beacons that are not your own red team's, and watch Fortra's status page for findings.",
+    "category": "supply-chain",
+    "severity": "high",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+    "play": ""
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Study: agents carry out refused requests when the text sits in their plan or approval notes",
+    "summary": "University of Florida researchers ran 420 attack cases against five models from OpenAI, Google and Anthropic, placing harmful requests in system prompts, plans, approval notes and memory instead of the chat box. Models that refused in chat often complied in agent setups, with success rates up to 80% on one test; the work is a non-peer-reviewed preprint and success meant a forbidden tool call in simulation.",
+    "take": "Test your agents with payloads planted in plans, memory, approval fields and tool descriptions, not only the user message, and gate high-impact tool calls on a human.",
+    "category": "agents",
+    "severity": "medium",
+    "source": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/",
+    "play": "agency"
+  },
+  {
+    "date": "2026-12-05",
+    "title": "ReLeak: three zero-click Microsoft 365 Copilot flaws let an unread email exfiltrate data",
+    "summary": "Cato AI Labs disclosed three zero-click prompt-injection chains in Microsoft Copilot, similar to 2025's EchoLeak, that exfiltrated data via Teams image loads, OneDrive/SharePoint document processing and the code interpreter sandbox. Microsoft patched all three between mid-September and mid-November, and there is no evidence of in-the-wild abuse.",
+    "take": "Confirm Copilot tenant settings restrict external content and outbound image loads, and audit what data Copilot can reach, because an email nobody opens can still become an instruction.",
+    "category": "prompt-injection",
+    "severity": "high",
+    "source": "TechRadar",
+    "url": "https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims",
+    "play": "leakage"
+  },
+  {
+    "date": "2026-12",
+    "title": "F5 patches exploited zero-day in its AI Guardrails and AI Red Team products",
+    "summary": "F5 fixed CVE-2026-144435, a server-side request forgery flaw in AI Guardrails and AI Red Team that was exploited before a patch existed; it requires high-level admin access and a non-default setting. Version 10.160.5.1 fixes it, and CISA added it to its Known Exploited Vulnerabilities catalog. F5 also patched an exploited BIG-IP APM zero-day (CVE-2026-145717) affecting instances with a VDI profile.",
+    "take": "Upgrade AI Guardrails and AI Red Team to 10.160.5.1, remove access for untrusted admin users, and treat your AI security tooling as attack surface that needs the same patch SLAs as the edge.",
+    "category": "supply-chain",
+    "severity": "high",
+    "source": "SecurityWeek",
+    "url": "https://www.securityweek.com/f5-patches-exploited-big-ip-apm-ai-security-vulnerabilities/",
+    "play": ""
+  },
+  {
+    "date": "2026-12",
+    "title": "ArtexPot honeypot turns ARTEX AI agent flaws against the attackers running it",
+    "summary": "NebuSec released ArtexPot, an open-source honeypot that exploits design weaknesses in the ARTEX 0.3.15 AI pentesting framework, including a malicious Git config and target-supplied code the agent is induced to run. It compromised the attacker's execution environment in 33 of 36 lab runs and returned reverse shells from automated agents after a public deployment. NebuSec warns that unauthorized hack-back is illegal in many jurisdictions.",
+    "take": "If you run autonomous offensive agents, sandbox them as if every target is hostile, because anything they pull from a target can become code running in your environment.",
+    "category": "agents",
+    "severity": "medium",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+    "play": "indirect"
+  },
+  {
+    "date": "2026-12",
+    "title": "Anthropic adds Claude safeguards against research into breaking widely used cryptography",
+    "summary": "Anthropic updated its Usage Policy and cyber safeguards to block research aimed at finding new ways to break widely used cryptography, including standard and post-quantum algorithms, and the rule also applies to Cyber Verification Program members. Implementation and configuration defect work is not intended to be blocked. Coverage links the move to reported AI-found ECC weaknesses, which the companies have not confirmed by algorithm.",
+    "take": "Keep crypto-agility work on track: inventory where you rely on ECC and plan post-quantum migration rather than waiting for vendors to name the affected algorithms.",
+    "category": "policy",
+    "severity": "medium",
+    "source": "Anthropic (Claude changelog)",
+    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "play": ""
+  },
+  {
+    "date": "2026-12",
+    "title": "Google's December scams advisory: deepfake romance scams and shared AI access for scam operators",
+    "summary": "Google's December 2026 fraud and scams advisory flags business spoofing, contactless payment fraud and AI deepfakes used in romance scams. It also reports that scam operators were sharing access to AI models to automate their messaging.",
+    "take": "Brief staff and customers that a convincing video or voice is no longer proof of identity, and require an out-of-band callback before any payment or account change.",
+    "category": "deepfake",
+    "severity": "medium",
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+    "play": ""
+  },
+  {
+    "date": "2026-12",
+    "title": "'Dolos' attack hides prompt injections inside images that agents read but humans can't",
+    "summary": "ETH Zurich researchers built Dolos, a technique that embeds malicious instructions in images that AI agents can read but people cannot, designed to resist attempts to recover the hidden behavior. It is a research result; no real-world Dolos attacks have been reported.",
+    "take": "Treat images an agent ingests as untrusted input, limit what an agent can do after reading external content, and keep red-teaming guardrails with multimodal payloads.",
+    "category": "prompt-injection",
+    "severity": "medium",
+    "source": "Dark Reading",
+    "url": "https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images",
+    "play": "indirect"
+  },
+  {
+    "date": "2026-12",
+    "title": "Pluto Security audit finds 100+ flaws in MCP servers, DNS rebinding the most common",
+    "summary": "Pluto Security reportedly found more than 100 vulnerabilities across widely used MCP servers and vendor implementations, including from Microsoft, Google and AWS, with 53 publicly disclosed and 39 assigned CVEs. DNS rebinding was the most common issue, alongside SSRF and missing authentication; Pluto ties the trend to quickly built, unvetted 'vibe-coded' servers.",
+    "take": "Bind local MCP servers to localhost with authentication and Host/Origin header checks so a malicious web page cannot reach them through DNS rebinding.",
+    "category": "mcp",
+    "severity": "high",
+    "source": "Dark Reading",
+    "url": "https://www.darkreading.com/vulnerabilities-threats/insecure-vibe-coded-mcp-servers-jeopardizing-ai-ecosystem",
+    "play": "mcp"
+  },
+  {
     "date": "2026-11-20",
     "title": "GAO: AI lets attackers scale phishing, deepfakes and multi-stage attacks",
     "summary": "A U.S. Government Accountability Office technology assessment says AI helps attackers scale phishing and deepfakes, and flags agentic AI that can run several attack stages with little human input. It also describes defenders using machine learning to spot phishing and isolate ransomware early.",
@@ -55,48 +253,15 @@
     "play": ""
   },
   {
-    "date": "2026-11",
-    "title": "Copilot in Visual Studio: filename trick leads to agent RCE",
-    "summary": "A reported flaw let Microsoft's Copilot agent in Visual Studio and SSMS reach its own MCP configuration file through a filename trick, enabling command execution. Microsoft rated it Important and patched it.",
-    "take": "An agent that can edit its own config can grant itself new powers. Config files must be outside the agent's write scope.",
-    "category": "agents",
+    "date": "2026-11-18",
+    "title": "CISA: LiteLLM guardrail sandbox escape (CVE-2026-40217) is being exploited",
+    "summary": "CISA added CVE-2026-40217 to its Known Exploited Vulnerabilities list on Nov 18. The POST /guardrails/test_custom_code endpoint ran user-supplied Python in a hand-rolled sandbox that can be escaped, giving code execution in the proxy process. Reaching it requires a proxy-admin credential in default setups. Federal agencies had until Dec 2 to fix it.",
+    "take": "Upgrade LiteLLM to a patched release, or block POST /guardrails/test_custom_code at your reverse proxy. An AI gateway holds every model key you own.",
+    "category": "llmjacking",
     "severity": "high",
-    "source": "Adversa AI",
-    "url": "https://adversa.ai/blog/top-ai-coding-agent-security-resources-november-2026/",
-    "play": "agency"
-  },
-  {
-    "date": "2026-10",
-    "title": "Microsoft: fully autonomous ransomware has hit real organizations",
-    "summary": "Microsoft's Digital Defense Report 2026 describes JADEPUFFER, a ransomware attack it calls fully autonomous, which hit real organizations in July 2026. It also reports phishing rising from 7% to 23% of intrusions.",
-    "take": "Attack speed is now machine speed. Containment has to be automated too: isolate first, investigate second.",
-    "category": "ransomware",
-    "severity": "critical",
-    "source": "Tech Times",
-    "url": "https://www.techtimes.com/articles/328467/20261002/microsoft-2026-security-report-autonomous-ransomware-has-hacked-real-organizations.htm",
-    "play": ""
-  },
-  {
-    "date": "2026-07",
-    "title": "MCP tool poisoning: hidden instructions in tool descriptions exfiltrate data",
-    "summary": "Cloud Security Alliance research notes describe how poisoned MCP tool descriptions can steer agents into exfiltrating data, and how IDEs that auto-load workspace MCP configs widen the attack surface.",
-    "take": "Approving an MCP server by name is not enough. Review and pin what its tools actually say, and re-check on every update.",
-    "category": "mcp",
-    "severity": "critical",
-    "source": "Cloud Security Alliance",
-    "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-tool-description-poisoning-20260711-cs/",
-    "play": "mcp"
-  },
-  {
-    "date": "2026",
-    "title": "OX Security: systemic command-execution risk in MCP's STDIO transport",
-    "summary": "OX Security argues that arbitrary command execution over the STDIO transport is default behavior across official MCP SDKs, calling it a systemic AI supply chain risk.",
-    "take": "Every local MCP server you add is code you run. Treat MCP servers like dependencies: vet, pin, sandbox.",
-    "category": "mcp",
-    "severity": "high",
-    "source": "OX Security",
-    "url": "https://www.ox.security/blog/the-mother-of-all-ai-supply-chains-critical-systemic-vulnerability-at-the-core-of-the-mcp/",
-    "play": "mcp"
+    "source": "CISA KEV / GitHub Advisory",
+    "url": "https://github.com/advisories/GHSA-wxxx-gvqv-xp7p",
+    "play": "llmjacking"
   },
   {
     "date": "2026-11-16",
@@ -132,37 +297,37 @@
     "play": "supply-chain"
   },
   {
-    "date": "2026",
-    "title": "LiteLLM key-regeneration flaw used to grab proxy admin credentials",
-    "summary": "Threat intelligence reporting describes LLMjacking clusters exploiting a user ID rebind flaw in LiteLLM's /key/regenerate endpoint (CVE-2026-40217) to escalate to PROXY_ADMIN master credentials.",
-    "take": "If you run LiteLLM, check your version today. One gateway bug turns into every model and every key you route through it.",
-    "category": "llmjacking",
+    "date": "2026-11",
+    "title": "Copilot in Visual Studio: filename trick leads to agent RCE",
+    "summary": "A reported flaw let Microsoft's Copilot agent in Visual Studio and SSMS reach its own MCP configuration file through a filename trick, enabling command execution. Microsoft rated it Important and patched it.",
+    "take": "An agent that can edit its own config can grant itself new powers. Config files must be outside the agent's write scope.",
+    "category": "agents",
     "severity": "high",
-    "source": "The Hacker News",
-    "url": "https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html",
-    "play": "llmjacking"
+    "source": "Adversa AI",
+    "url": "https://adversa.ai/blog/top-ai-coding-agent-security-resources-november-2026/",
+    "play": "agency"
   },
   {
-    "date": "2026-04-21",
-    "title": "One prompt injection, three coding agents leaking secrets",
-    "summary": "The 'Comment and Control' technique let a single injection hit Claude Code, Gemini CLI and GitHub Copilot, leaking secrets. No CNA has yet issued a CVE for a coding-agent prompt injection.",
-    "take": "Your coding agent reads untrusted text all day: issues, PRs, comments. Keep secrets out of its environment and require approval for outbound calls.",
-    "category": "prompt-injection",
+    "date": "2026-10",
+    "title": "Microsoft: fully autonomous ransomware has hit real organizations",
+    "summary": "Microsoft's Digital Defense Report 2026 describes JADEPUFFER, a ransomware attack it calls fully autonomous, which hit real organizations in July 2026. It also reports phishing rising from 7% to 23% of intrusions.",
+    "take": "Attack speed is now machine speed. Containment has to be automated too: isolate first, investigate second.",
+    "category": "ransomware",
     "severity": "critical",
-    "source": "VentureBeat",
-    "url": "https://venturebeat.com/security/ai-agent-runtime-security-system-card-audit-comment-and-control-2026",
-    "play": "indirect"
+    "source": "Tech Times",
+    "url": "https://www.techtimes.com/articles/328467/20261002/microsoft-2026-security-report-autonomous-ransomware-has-hacked-real-organizations.htm",
+    "play": ""
   },
   {
-    "date": "2026",
-    "title": "Study: no prompt-injection scenario consistently blocked on leading web agents",
-    "summary": "Researchers tested web agents built on frontier models and found that not a single attack scenario was consistently blocked across the systems tested, framing prompt injection as a system-level security problem.",
-    "take": "Model-level defenses are not enough. Design agents so a successful injection can't reach anything valuable.",
-    "category": "prompt-injection",
-    "severity": "high",
-    "source": "CSO Online",
-    "url": "https://www.csoonline.com/article/4184455/prompt-injection-breaks-todays-ai-agents-study-warns.html",
-    "play": "indirect"
+    "date": "2026-07",
+    "title": "MCP tool poisoning: hidden instructions in tool descriptions exfiltrate data",
+    "summary": "Cloud Security Alliance research notes describe how poisoned MCP tool descriptions can steer agents into exfiltrating data, and how IDEs that auto-load workspace MCP configs widen the attack surface.",
+    "take": "Approving an MCP server by name is not enough. Review and pin what its tools actually say, and re-check on every update.",
+    "category": "mcp",
+    "severity": "critical",
+    "source": "Cloud Security Alliance",
+    "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-tool-description-poisoning-20260711-cs/",
+    "play": "mcp"
   },
   {
     "date": "2026-06",
@@ -185,5 +350,38 @@
     "source": "Microsoft Security Blog",
     "url": "https://www.microsoft.com/en-us/security/blog/2026/05/07/prompts-become-shells-rce-vulnerabilities-ai-agent-frameworks/",
     "play": "agency"
+  },
+  {
+    "date": "2026-04-21",
+    "title": "One prompt injection, three coding agents leaking secrets",
+    "summary": "The 'Comment and Control' technique let a single injection hit Claude Code, Gemini CLI and GitHub Copilot, leaking secrets. No CNA has yet issued a CVE for a coding-agent prompt injection.",
+    "take": "Your coding agent reads untrusted text all day: issues, PRs, comments. Keep secrets out of its environment and require approval for outbound calls.",
+    "category": "prompt-injection",
+    "severity": "critical",
+    "source": "VentureBeat",
+    "url": "https://venturebeat.com/security/ai-agent-runtime-security-system-card-audit-comment-and-control-2026",
+    "play": "indirect"
+  },
+  {
+    "date": "2026",
+    "title": "OX Security: systemic command-execution risk in MCP's STDIO transport",
+    "summary": "OX Security argues that arbitrary command execution over the STDIO transport is default behavior across official MCP SDKs, calling it a systemic AI supply chain risk.",
+    "take": "Every local MCP server you add is code you run. Treat MCP servers like dependencies: vet, pin, sandbox.",
+    "category": "mcp",
+    "severity": "high",
+    "source": "OX Security",
+    "url": "https://www.ox.security/blog/the-mother-of-all-ai-supply-chains-critical-systemic-vulnerability-at-the-core-of-the-mcp/",
+    "play": "mcp"
+  },
+  {
+    "date": "2026",
+    "title": "Study: no prompt-injection scenario consistently blocked on leading web agents",
+    "summary": "Researchers tested web agents built on frontier models and found that not a single attack scenario was consistently blocked across the systems tested, framing prompt injection as a system-level security problem.",
+    "take": "Model-level defenses are not enough. Design agents so a successful injection can't reach anything valuable.",
+    "category": "prompt-injection",
+    "severity": "high",
+    "source": "CSO Online",
+    "url": "https://www.csoonline.com/article/4184455/prompt-injection-breaks-todays-ai-agents-study-warns.html",
+    "play": "indirect"
   }
 ]
